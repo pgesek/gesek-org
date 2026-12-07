@@ -14,9 +14,6 @@ enableEmoji = true  # Shorthand emojis in content files - https://gohugo.io/func
 
 disableKinds = ["RSS"]
 
-[author]
-  name = "Paweł Gesek"
-
 [blackfriday]
   # hrefTargetBlank = true
   # noreferrerLinks = true
@@ -38,6 +35,9 @@ disableKinds = ["RSS"]
   # description = ""
   # images = [""]
   themeColor = "#494f5c"
+
+  # Footer author link (the theme reads .Site.Params.Author.name; a top-level [author] is ignored)
+  author = { name = "Paweł Gesek" }
 
   homeSubtitle = "Welcome."
   footerCopyright = ' &#183; <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>'
@@ -79,3 +79,8 @@ disableKinds = ["RSS"]
   #  name = "About"
   #  url = "about-hugo/"
   #  weight = 20
+
+  [[menu.main]]
+    name = "🐠 Kids Typing 🚀"
+    url = "https://typing.gesek.org"
+    weight = 30
