@@ -3,9 +3,10 @@
 #
 # Usage: AWS_PROFILE=personal scripts/deploy.sh
 #
-# Needs Hugo (extended) and Dart Sass (`sass`) on PATH; set HUGO=/path/to/hugo to use another
-# binary. Files in the bucket that are no longer in the build (e.g. old fingerprinted CSS/JS)
-# are listed first and only deleted after you confirm (or with DELETE=yes).
+# Needs Hugo (extended) and Dart Sass on PATH (`sass`, or `dart-sass` from the snap);
+# set HUGO=/path/to/hugo to use another binary. Files in the bucket that are no longer in the
+# build (e.g. old fingerprinted CSS/JS) are listed first and only deleted after you confirm
+# (or with DELETE=yes).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -17,7 +18,9 @@ HUGO="${HUGO:-hugo}"
 export AWS_PROFILE
 
 command -v "$HUGO" >/dev/null || { echo "Hugo not found (set HUGO=/path/to/hugo)" >&2; exit 1; }
-command -v sass >/dev/null || { echo "Dart Sass ('sass') not found on PATH; the theme's SCSS needs it" >&2; exit 1; }
+# Hugo finds Dart Sass under either name.
+command -v sass >/dev/null || command -v dart-sass >/dev/null ||
+  { echo "Dart Sass ('sass' or 'dart-sass') not found on PATH; the theme's SCSS needs it" >&2; exit 1; }
 command -v aws >/dev/null || { echo "AWS CLI not found" >&2; exit 1; }
 
 if [ -n "$(git status --porcelain)" ]; then

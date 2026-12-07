@@ -4,7 +4,8 @@ You can do anything at https://gesek.org.
 ## Build
 
 Needs [Hugo extended](https://github.com/gohugoio/hugo/releases) and
-[Dart Sass](https://github.com/sass/dart-sass/releases) (`sass` on PATH) for the theme's SCSS.
+[Dart Sass](https://github.com/sass/dart-sass/releases) (`sass` or `dart-sass` on PATH) for the theme's SCSS.
+On Ubuntu: `sudo snap install hugo dart-sass`.
 
 ```bash
 hugo server     # local preview at http://localhost:1313
