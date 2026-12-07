@@ -81,6 +81,6 @@ disableKinds = ["RSS"]
   #  weight = 20
 
   [[menu.main]]
-    name = "🐠 Kids Typing 🚀"
+    name = "🐠 Kids Typing Game! 🚀"
     url = "https://typing.gesek.org"
     weight = 30
